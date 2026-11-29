@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org" lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Skins</title>
+</head>
+<body>
+
+<h1>Skins</h1>
+
+<!-- Mensagem flash -->
+<p th:if="${mensagem}" th:text="${mensagem}"></p>
+
+<!-- Link Nova skin -->
+<p>
+    <a th:href="@{/skins/nova}">Nova skin</a>
+</p>
+
+<!-- Mensagem de lista vazia -->
+<p th:if="${#lists.isEmpty(skins)}">Nenhuma skin cadastrada.</p>
+
+<!-- Tabela de skins -->
+<table th:unless="${#lists.isEmpty(skins)}" border="1">
+    <thead>
+    <tr>
+        <th>Nome</th>
+        <th>Preço</th>
+        <th>Sprite</th>
+        <th>Ativo</th>
+        <th>Ações</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="skin : ${skins}">
+        <td th:text="${skin.nome}">Nome</td>
+        <td th:text="${skin.preco}">0.00</td>
+        <td>
+            <img th:src="@{${skin.sprite}}" alt="Sprite" width="50" />
+        </td>
+        <td th:text="${skin.ativo ? 'Sim' : 'Não'}">Sim</td>
+        <td>
+            <!-- Link editar -->
+            <a th:href="@{/skins/{id}/editar(id=${skin.id})}">Editar</a>
+
+            <!-- Mini form excluir -->
+            <form method="post"
+                  th:action="@{/skins/{id}/excluir(id=${skin.id})}"
+                  onsubmit="return confirm('Excluir?')"
+                  style="display:inline;">
+                <button type="submit">Excluir</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
