@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://thymeleaf.org" lang="pt-br">
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <title>Lista de Skins</title>
@@ -39,9 +39,9 @@
         <td th:text="${skin.nome}">Nome</td>
         <td th:text="${skin.preco}">0.00</td>
         <td>
-            <img th:src="@{${skin.sprite}}" alt="Sprite" width="50" />
+        <td th:text="${skin.sprite}"></td>.
         </td>
-        <td th:text="${skin.ativo ? 'Sim' : 'Não'}">Sim</td>
+        <td th:text="${skin.ativo} ? 'Sim' : 'Não'">Sim</td>
         <td>
             <!-- Link editar -->
             <a th:href="@{/skins/{id}/editar(id=${skin.id})}">Editar</a>

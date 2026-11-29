@@ -21,7 +21,7 @@ public class SkinService {
         return skinRepository.findById(id);
     }
 
-    public List<Skin> listar(Skin skin) {
+    public List<Skin> listar() {
         return skinRepository.findAll();
     }
 
