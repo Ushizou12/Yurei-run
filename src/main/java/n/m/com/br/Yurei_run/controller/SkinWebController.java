@@ -2,13 +2,14 @@ package n.m.com.br.Yurei_run.controller;
 
 import jakarta.validation.Valid;
 import n.m.com.br.Yurei_run.model.Skin;
-import n.m.com.br.Yurei_run.repository.SkinRepository;
 import n.m.com.br.Yurei_run.service.SkinService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import java.util.Optional;
 
 @Controller
 @RequestMapping("/skins")
@@ -22,8 +23,7 @@ public class SkinWebController {
 
     @GetMapping
     public String listar(Model model) {
-        Skin skin = new Skin();
-        model.addAttribute("skins", skinService.listar(skin));
+        model.addAttribute("skins", skinService.listar());
         return "skins/lista";
     }
 
@@ -35,7 +35,12 @@ public class SkinWebController {
 
     @GetMapping("/{id}/editar")
     public String editar(@PathVariable Long id, Model model, RedirectAttributes ra) {
-        model.addAttribute("skin", skinService.buscarPorId(id));
+        Optional<Skin> skin = skinService.buscarPorId(id);
+        if (skin.isEmpty()) {
+            ra.addFlashAttribute("mensagem", "Skin não encontrada.");
+            return "redirect:/skins";
+        }
+        model.addAttribute("skin", skin.get());
         return "skins/form";
     }
 
@@ -59,7 +64,8 @@ public class SkinWebController {
 
     @PostMapping("/{id}/excluir")
     public String excluir(@PathVariable Long id, RedirectAttributes ra) {
-        ra.addFlashAttribute("skin", skinService.excluir(id));
+        boolean excluida = skinService.excluir(id);
+        ra.addFlashAttribute("mensagem", excluida ? "Skin excluída!" : "Skin não encontrada.");
         return "redirect:/skins";
     }
 }

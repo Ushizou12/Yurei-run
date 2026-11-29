@@ -1,6 +1,7 @@
 package n.m.com.br.Yurei_run.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 @Table(name = "tb_jogador")
@@ -11,6 +12,7 @@ public class Jogador {
     private Long id;
 
     @Column(unique = true, nullable = false)
+    @NotBlank(message = "O nome é obrigatório.")
     private String nickname;
     private Integer melhorScore;
     private Integer moedas;
