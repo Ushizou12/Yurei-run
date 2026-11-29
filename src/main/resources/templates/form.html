@@ -6,6 +6,10 @@
 </head>
 <body>
 
+<p>
+    <a th:href="@{/}">Voltar ao início</a>
+</p>
+
 <!-- Título dinâmico -->
 <h1 th:text="${skin.id == null} ? 'Nova skin' : 'Editar skin'">Nova skin</h1>
 
