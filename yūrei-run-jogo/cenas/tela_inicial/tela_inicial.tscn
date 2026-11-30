@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://burgjdfbdpd4c"]
 
-[ext_resource type="Script" path="res://cenas/tela_inicial.gd" id="1_3a3gw"]
+[ext_resource type="Script" uid="uid://bx3ab18jrlww2" path="res://cenas/tela_inicial.gd" id="1_3a3gw"]
 [ext_resource type="Texture2D" uid="uid://cpcr5pyvj10tn" path="res://assets/Img/graveyard.jpg" id="1_q53aj"]
 [ext_resource type="FontFile" uid="uid://dlqrlt2gq4ad5" path="res://assets/Fonts/upheavtt.ttf" id="2_q53aj"]
-[ext_resource type="PackedScene" uid="uid://cp5aqkr2yh8rc" path="res://assets/entrar.tscn" id="3_7e2g1"]
+[ext_resource type="PackedScene" uid="uid://myp0rujxyipv" path="res://assets/entrar.tscn" id="3_7e2g1"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_qtomq"]
 font = ExtResource("2_q53aj")
@@ -56,4 +56,10 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("2_q53aj")
 
+[node name="status" type="Label" parent="MarginContainer/VBoxContainer" unique_id=344363489]
+layout_mode = 2
+
 [node name="HTTPRequest" type="HTTPRequest" parent="." unique_id=893907303]
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Entrar" to="." method="_on_entrar_pressed"]
+[connection signal="request_completed" from="HTTPRequest" to="." method="_on_http_request_request_completed"]
