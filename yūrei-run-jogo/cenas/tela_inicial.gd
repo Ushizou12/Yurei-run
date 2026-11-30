@@ -5,7 +5,7 @@ extends Control
 @onready var status_label: Label = $MarginContainer/VBoxContainer/status
 
 
-func _on_botao_entrar_pressed() -> void:
+func _on_entrar_pressed() -> void:
 	var nickname = nickname_input.text.strip_edges()
 
 	if nickname.is_empty():
