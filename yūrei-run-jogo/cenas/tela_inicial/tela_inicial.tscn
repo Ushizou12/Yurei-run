@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://burgjdfbdpd4c"]
 
-[ext_resource type="Script" uid="uid://bx3ab18jrlww2" path="res://cenas/tela_inicial.gd" id="1_3a3gw"]
 [ext_resource type="Texture2D" uid="uid://cpcr5pyvj10tn" path="res://assets/Img/graveyard.jpg" id="1_q53aj"]
+[ext_resource type="Script" uid="uid://bx3ab18jrlww2" path="res://cenas/tela_inicial/scripts/tela_inicial.gd" id="2_7e2g1"]
 [ext_resource type="FontFile" uid="uid://dlqrlt2gq4ad5" path="res://assets/Fonts/upheavtt.ttf" id="2_q53aj"]
 [ext_resource type="PackedScene" uid="uid://myp0rujxyipv" path="res://assets/entrar.tscn" id="3_7e2g1"]
 
@@ -20,7 +20,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_q53aj")
 expand_mode = 2
-script = ExtResource("1_3a3gw")
+script = ExtResource("2_7e2g1")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1778777088]
 layout_mode = 0
@@ -58,6 +58,8 @@ theme_override_fonts/font = ExtResource("2_q53aj")
 
 [node name="status" type="Label" parent="MarginContainer/VBoxContainer" unique_id=344363489]
 layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_q53aj")
 
 [node name="HTTPRequest" type="HTTPRequest" parent="." unique_id=893907303]
 

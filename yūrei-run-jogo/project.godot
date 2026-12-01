@@ -11,8 +11,13 @@ config_version=5
 [application]
 
 config/name="Yūrei-run-jogo"
+run/main_scene="uid://burgjdfbdpd4c"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Global="*uid://cta3xn5447vq1"
 
 [display]
 

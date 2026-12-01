@@ -5,7 +5,7 @@ extends Control
 @onready var status_label: Label = $MarginContainer/VBoxContainer/status
 
 
-func _on_botao_entrar_pressed() -> void:
+func _on_entrar_pressed() -> void:
 	var nickname = nickname_input.text.strip_edges()
 
 	if nickname.is_empty():
@@ -61,5 +61,8 @@ func _on_http_request_request_completed(
 
 	print("ID do jogador: ", jogador_id)
 	print("Nickname: ", nickname)
+	
+	Global.jogador_id = int(jogador_id)
+	Global.nickname = nickname
 
 	status_label.text = "Bem-vindo, " + nickname + "!"
