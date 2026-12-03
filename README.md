@@ -1,135 +1,116 @@
 # Yurei-run
 
-Trabalho final da disciplina **Desenvolvimento Web II (2026)** — Análise e Desenvolvimento de Sistemas, IFRS Campus Osório.
+Jogo 2D de **endless runner** com tema de folclore japonês, integrado a uma aplicação web em **Java Spring Boot** com banco **PostgreSQL**. Trabalho final da disciplina **Desenvolvimento Web II (2026)**.
 
-## Objetivo
-
-**Yurei-run** é um jogo 2D de corrida infinita no estilo do jogo do dinossauro do Chrome. O jogador controla a fantasma **Yurei**, que corre automaticamente enquanto **Yokais do folclore japonês** avançam em sua direção. Os controles são `W` (sobe) e `S` (desce).
-
-O jogo é feito em **Godot** e se comunica com uma aplicação **Java Spring Boot**, que guarda no **PostgreSQL** os jogadores, os recordes e as partidas, e oferece telas web para consulta e administração.
+A personagem **Yurei** (uma fantasma) corre para a frente enquanto yokais surgem no caminho. O jogo é feito no **Godot** e conversa com o backend por uma API REST. O backend guarda jogadores, recordes, partidas e skins, e oferece telas web para consultar o ranking e gerenciar as skins.
 
 ## Integrantes
 
 - Nicolas Paulo Portulan de Araujo
-- Matheus Nascimento Evangelista
+- `[A CONFIRMAR: nome do colega]`
+
+## Tecnologias
+
+| Parte | Tecnologia |
+|---|---|
+| Backend | Java 27, Spring Boot 4.1.2, Spring Data JPA, Thymeleaf, Bean Validation |
+| Build | Maven (Maven Wrapper incluído) |
+| Banco de dados | PostgreSQL (`[A CONFIRMAR: versão]`) |
+| Jogo | Godot 4.7 (GDScript, renderizador Compatibility) |
 
 ## Arquitetura
 
 ```
-Godot (GDScript)  ──HTTP/JSON──►  Spring Boot  ──►  PostgreSQL
- jogo e mecânicas                 API REST + telas web (Thymeleaf)
+Godot (jogo)  ──HTTP/JSON──►  Spring Boot  ──►  PostgreSQL
+                              API REST + telas Thymeleaf
 ```
 
-- **Godot:** movimentação, geração dos inimigos (Yokais), colisão, pontuação e fim de jogo. Os inimigos são gerados pelo próprio jogo e **não** ficam no banco de dados.
-- **Spring Boot:** regras de negócio, persistência, API REST para o jogo e telas web.
-- **PostgreSQL:** dados que precisam persistir entre as sessões de jogo.
-
-## Tecnologias e versões
-
-| Item | Versão |
-|---|---|
-| Java | 27 (não é LTS: é preciso ter o mesmo JDK instalado) |
-| Spring Boot | 4.1.2 |
-| Maven | 3.10.0, via Maven Wrapper (`mvnw`), sem instalação própria |
-| Persistência | Spring Data JPA (Hibernate) |
-| Banco de dados | PostgreSQL [A CONFIRMAR: versão] |
-| Jogo | Godot [A CONFIRMAR: versão] |
+Pacotes Java (`n.m.com.br.Yurei_run`): `model`, `repository` (camada de persistência, equivalente ao DAO), `service`, `controller`, `dto`, `handler`.
 
 ## Pré-requisitos
 
-1. JDK 27 instalado, com `JAVA_HOME` configurado ou `java` no `PATH`.
-2. PostgreSQL instalado e em execução na porta padrão (`5432`).
-3. Godot [A CONFIRMAR: versão] para abrir e executar o jogo.
+- JDK 27
+- PostgreSQL em execução em `localhost`
+- Godot 4.7 (para abrir o jogo)
 
 ## Como executar
 
 ### 1. Banco de dados
 
-Crie o banco no PostgreSQL:
+Crie o banco `yurei_run` no PostgreSQL (usuário `postgres`):
 
 ```sql
 CREATE DATABASE yurei_run;
 ```
 
-A aplicação usa o usuário `postgres` e o host `localhost` (veja `src/main/resources/application.properties`). As tabelas são criadas automaticamente pelo Hibernate na primeira execução (`spring.jpa.hibernate.ddl-auto=update`).
-
-[A CONFIRMAR: scripts `schema.sql`/`data.sql` na pasta `database/` ou `docker-compose.yml` com o PostgreSQL]
+As tabelas são criadas automaticamente pelo Hibernate na primeira execução (`spring.jpa.hibernate.ddl-auto=update`). Scripts SQL de entrega: `[A CONFIRMAR]`.
 
 ### 2. Senha do banco
 
-A senha **não** fica no repositório. Defina a variável de ambiente `DB_PASSWORD` antes de iniciar a aplicação:
-
-- Linux/macOS: `export DB_PASSWORD=sua_senha`
-- Windows (PowerShell): `$env:DB_PASSWORD="sua_senha"`
+A senha do usuário `postgres` é lida da variável de ambiente `DB_PASSWORD`. Defina-a antes de executar a aplicação.
 
 ### 3. Backend
 
 Na raiz do projeto:
 
-- Linux/macOS: `./mvnw spring-boot:run`
-- Windows: `mvnw.cmd spring-boot:run`
+```bash
+./mvnw spring-boot:run
+```
 
-Por padrão, a aplicação sobe em `http://localhost:8080`.
+No Windows: `mvnw.cmd spring-boot:run`. Também é possível executar `YureiRunApplication` pelo IntelliJ IDEA. A aplicação sobe em `http://localhost:8080`.
+
+`[A CONFIRMAR]` Comando verificado por execução.
 
 ### 4. Jogo
 
-[A CONFIRMAR: forma de entrega do jogo — projeto Godot executado separadamente ou exportação HTML5 servida pelo Spring Boot]
+1. Abra o Godot 4.7 e importe a pasta `yūrei-run-jogo` (arquivo `project.godot`).
+2. Com o backend em execução, aperte **F5**.
 
-## Funcionalidades
+O endereço do servidor está fixo como `http://localhost:8080` no script da tela inicial, então o backend precisa estar rodando na mesma máquina.
 
-Legenda: ✅ implementado e testado · 🚧 em desenvolvimento · 📝 planejado.
+## Telas web e API
+
+| Tela | Endereço |
+|---|---|
+| Menu | `/` |
+| Ranking (Top 10) | `/ranking` |
+| Skins (listar, incluir, editar, excluir) | `/skins` |
+
+| Método | Rota | Descrição |
+|---|---|---|
+| POST | `/api/jogadores` | Cria ou identifica o jogador pelo nickname |
+| POST | `/api/partidas` | Registra a distância de uma partida, atualiza moedas e recorde |
+| GET | `/api/rankings` | Retorna o Top 10 |
+
+## Status das funcionalidades
 
 | Funcionalidade | Status |
 |---|---|
-| Cadastro de jogador por nickname (feito pelo jogo, via API) | 🚧 |
-| Registro do resultado de cada partida | 🚧 |
-| Recorde (melhor score) por jogador | 🚧 |
-| Tela web com o **Top 10** maiores scores | 🚧 |
-| Cadastro completo (incluir, editar, excluir, listar) na interface web | 🚧 [A CONFIRMAR: entidade — proposta: `Skin`] |
-| Moedas ganhas ao fim de cada partida | 📝 |
-| Loja de skins para a Yurei, comprada com moedas | 📝 |
-| Jogo em Godot integrado à API | 🚧 |
+| Cadastro completo de Skin (incluir, editar, excluir, listar) | Implementado e testado |
+| Ranking Top 10 (tela e API) | Implementado `[A CONFIRMAR: teste]` |
+| Identificação do jogador pelo nickname (Godot → API → banco) | Implementado e testado |
+| Registro de partida pela API (`/api/partidas`) | Implementado no backend; integração com o jogo ainda não feita |
+| Cena de teste do jogo (personagem animada e chão com tiles) | Em desenvolvimento |
+| Jogo jogável (corrida, obstáculos, game over) | **Não implementado** |
+| Conversão de distância em moedas | Implementado no backend (1 moeda a cada 10 de distância, configurável em `app.moedas.razao`) |
+| Loja de skins (compra e equipar) | **Não implementado** |
 
-> Remover/atualizar esta tabela conforme o que estiver realmente funcionando na entrega.
+## Planejado (ainda não implementado)
 
-## Modelo de dados
+Ideias de design do jogo, em ordem de prioridade:
 
-```
-tb_jogador                      tb_partida
-──────────                      ──────────
-id (PK)                         id (PK)
-nickname (único)                segundos
-melhor_score  (planejado)       data
-moedas        (planejado)       jogador_id (FK → tb_jogador)
-```
-
-Um **jogador** tem várias **partidas**. O `melhor_score` só aumenta e alimenta o ranking. As `moedas` são o saldo gastável na loja; ficam separadas do recorde para que uma compra não altere o ranking.
-
-Entidades planejadas para a loja: `Skin` (nome, preço, sprite, ativo), a relação de skins que cada jogador possui e a skin equipada.
-
-## Organização do código
-
-```
-src/main/java/n/m/com/br/Yurei_run
-├── model        # entidades JPA (Jogador, Partida, ...)
-├── repository   # acesso a dados (Spring Data JPA, faz o papel da camada DAO)
-├── service      # regras de negócio
-└── controller   # telas web (Thymeleaf) e API REST usada pelo jogo
-```
-
-Os `Repository` do Spring Data JPA fazem o papel da camada de persistência (DAO) exigida no enunciado.
-
-## API REST (usada pelo jogo)
-
-Rotas planejadas, ainda sujeitas a ajuste:
-
-| Método | Rota | Uso |
-|---|---|---|
-| POST | `/api/jogadores` | Cria ou identifica o jogador pelo nickname |
-| POST | `/api/partidas` | Registra o resultado da partida e atualiza recorde e moedas |
-| GET | `/api/ranking` | Retorna os 10 maiores scores |
+- **Corrida automática:** a personagem corre sozinha para a frente, com contador de distância em metros.
+- **Voo com stamina:** a personagem pode voar para cima, mas por tempo limitado, para não evitar todos os inimigos voando.
+- **Spawn contínuo de inimigos** conforme o jogador avança.
+- **Final do jogo:** a fase termina quando o jogador atinge uma distância específica (`[A DEFINIR]`).
+- **Yokais inimigos** (meta de 5, se houver tempo):
+  - **Shikigami:** carrega uma foice e ataca quando o jogador se aproxima.
+  - **Gozu** e **Mezu:** comportamento ainda não definido.
+  - **Wanyudo:** roda que vem quicando na direção do jogador; evita-se deslizando.
+  - **Kasha:** inimigo aéreo, que impede o jogador de ficar sempre voando.
+- **Jogo no navegador:** exportação web do Godot e hospedagem online, para qualquer pessoa jogar sem executar o projeto localmente (`[A CONFIRMAR]`).
 
 ## Limitações conhecidas
 
-- O score é enviado pelo próprio jogo, sem autenticação. Um cliente alterado poderia enviar valores falsos. Isso é aceito no escopo da disciplina.
-- A aplicação usa Java 27, que não é versão LTS.
+- O endereço da API está fixo em `localhost:8080` no jogo.
+- Após o login, a tela inicial ainda não leva à tela do jogo.
