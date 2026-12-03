@@ -1,7 +1,0 @@
-[gd_scene format=3 uid="uid://myp0rujxyipv"]
-
-[node name="Entrar" type="Button" unique_id=515410037]
-offset_right = 99.0
-offset_bottom = 50.0
-theme_override_font_sizes/font_size = 30
-text = "Entrar"

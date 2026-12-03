@@ -1,0 +1,158 @@
+[gd_scene format=4 uid="uid://dqc7rl10rtkr"]
+
+[ext_resource type="Texture2D" uid="uid://b1cy0uop0k00h" path="res://assets/Img/Ema/Ema-sheet.png" id="1_br5il"]
+[ext_resource type="Script" uid="uid://caobtijkheab7" path="res://cenas/yurei/scripts/yurei.gd" id="1_kwusf"]
+[ext_resource type="Script" uid="uid://byjmlyhx2sjs7" path="res://cenas/yurei/scripts/animated_sprite_2d.gd" id="2_br5il"]
+[ext_resource type="Texture2D" uid="uid://gby7auv8pmxh" path="res://assets/Img/Tiles/Tile-set-grama.png" id="4_kwusf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kwusf"]
+atlas = ExtResource("1_br5il")
+region = Rect2(0, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_swhdh"]
+atlas = ExtResource("1_br5il")
+region = Rect2(32, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_og1sf"]
+atlas = ExtResource("1_br5il")
+region = Rect2(64, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rmoko"]
+atlas = ExtResource("1_br5il")
+region = Rect2(96, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1aig6"]
+atlas = ExtResource("1_br5il")
+region = Rect2(128, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d6qsh"]
+atlas = ExtResource("1_br5il")
+region = Rect2(160, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ce1np"]
+atlas = ExtResource("1_br5il")
+region = Rect2(192, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4yoaf"]
+atlas = ExtResource("1_br5il")
+region = Rect2(224, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3bwri"]
+atlas = ExtResource("1_br5il")
+region = Rect2(256, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6l40p"]
+atlas = ExtResource("1_br5il")
+region = Rect2(288, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_grhbg"]
+atlas = ExtResource("1_br5il")
+region = Rect2(320, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2a4s8"]
+atlas = ExtResource("1_br5il")
+region = Rect2(352, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u5iwp"]
+atlas = ExtResource("1_br5il")
+region = Rect2(384, 0, 32, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kwusf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_swhdh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_og1sf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rmoko")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1aig6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d6qsh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ce1np")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4yoaf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3bwri")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6l40p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_grhbg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2a4s8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u5iwp")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
+size = Vector2(62, 78.4375)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_swhdh"]
+texture = ExtResource("4_kwusf")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[sub_resource type="TileSet" id="TileSet_g4v7s"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+sources/1 = SubResource("TileSetAtlasSource_swhdh")
+
+[node name="Node2D" type="Node2D" unique_id=1541614038]
+
+[node name="Yurei" type="CharacterBody2D" parent="." unique_id=209257985]
+script = ExtResource("1_kwusf")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Yurei" unique_id=1776049144]
+position = Vector2(100, 100)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_yf5fn")
+animation = &"idle"
+frame_progress = 0.61829567
+script = ExtResource("2_br5il")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Yurei" unique_id=484918057]
+position = Vector2(102, 98)
+shape = SubResource("RectangleShape2D_57qmd")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=534501370]
+position = Vector2(-7, 75)
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAAAAQAAQAAAAAAAAAAAAcAAQAAAAIAAAAAAAYAAQAAAAEAAAAAAAUAAQAAAAEAAAABAAQAAQABAAAAAAACAAQAAQABAAAAAAADAAQAAQABAAAAAAAEAAQAAQABAAAAAAAFAAQAAQABAAAAAAAGAAQAAQABAAAAAAAHAAQAAQABAAAAAAAIAAQAAQABAAAAAAAJAAQAAQABAAAAAAAKAAQAAQABAAAAAAALAAQAAQABAAAAAAAMAAQAAQABAAAAAAANAAQAAQABAAAAAAABAAcAAQABAAIAAAACAAcAAQABAAIAAAADAAcAAQABAAIAAAAEAAcAAQABAAIAAAAFAAcAAQABAAIAAAAGAAcAAQABAAIAAAAHAAcAAQABAAIAAAAIAAcAAQABAAIAAAAJAAcAAQABAAIAAAAKAAcAAQABAAIAAAALAAcAAQABAAIAAAAMAAcAAQABAAIAAAANAAcAAQABAAIAAAABAAYAAQABAAEAAAACAAYAAQABAAEAAAADAAYAAQABAAEAAAAEAAYAAQABAAEAAAAFAAYAAQABAAEAAAAGAAYAAQABAAEAAAAHAAYAAQABAAEAAAAIAAYAAQABAAEAAAAJAAYAAQABAAEAAAAKAAYAAQABAAEAAAALAAYAAQABAAEAAAAMAAYAAQABAAEAAAANAAYAAQABAAEAAAANAAUAAQABAAEAAAAMAAUAAQABAAEAAAALAAUAAQABAAEAAAAKAAUAAQABAAEAAAAJAAUAAQABAAEAAAAIAAUAAQABAAEAAAAHAAUAAQABAAEAAAAGAAUAAQABAAEAAAAFAAUAAQABAAEAAAAEAAUAAQABAAEAAAADAAUAAQABAAEAAAACAAUAAQABAAEAAAABAAUAAQABAAEAAAAPAAQAAQACAAAAAAAOAAQAAQABAAAAAAAPAAUAAQACAAEAAAAPAAYAAQACAAEAAAAPAAcAAQACAAIAAAAOAAYAAQABAAEAAAAOAAUAAQABAAEAAAAOAAcAAQABAAIAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
