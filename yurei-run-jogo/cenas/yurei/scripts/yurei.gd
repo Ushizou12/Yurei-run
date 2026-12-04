@@ -3,7 +3,7 @@ extends CharacterBody2D
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
-
+const TETO_Y = -170.0
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -19,3 +19,7 @@ func _physics_process(delta: float) -> void:
 	velocity.x = SPEED
 
 	move_and_slide()
+	
+	if global_position.y < TETO_Y:
+		global_position.y = TETO_Y
+		velocity.y = 0

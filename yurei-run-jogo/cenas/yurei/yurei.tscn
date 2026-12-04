@@ -140,7 +140,7 @@ sources/1 = SubResource("TileSetAtlasSource_swhdh")
 script = ExtResource("1_kwusf")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Yurei" unique_id=1776049144]
-position = Vector2(68, 273)
+position = Vector2(70, 266)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_yf5fn")
 animation = &"idle"
@@ -148,11 +148,15 @@ frame_progress = 0.61829567
 script = ExtResource("2_br5il")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Yurei" unique_id=484918057]
-position = Vector2(70, 266.5)
+position = Vector2(70, 261)
 shape = SubResource("RectangleShape2D_57qmd")
 
 [node name="Camera2D" type="Camera2D" parent="Yurei" unique_id=1992434311]
-position = Vector2(477, 269)
+offset = Vector2(477, 269)
+limit_left = -477
+limit_top = -267
+limit_right = 9999513
+limit_bottom = 9999743
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=534501370]
 position = Vector2(-7, 75)
