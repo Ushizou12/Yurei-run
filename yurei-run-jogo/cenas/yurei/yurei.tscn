@@ -105,7 +105,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
-size = Vector2(62, 78.4375)
+size = Vector2(94, 121)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_swhdh"]
 texture = ExtResource("4_kwusf")
@@ -134,21 +134,21 @@ tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_swhdh")
 
-[node name="Node2D" type="Node2D" unique_id=1541614038]
+[node name="main" type="Node2D" unique_id=1541614038]
 
 [node name="Yurei" type="CharacterBody2D" parent="." unique_id=209257985]
 script = ExtResource("1_kwusf")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Yurei" unique_id=1776049144]
-position = Vector2(100, 100)
-scale = Vector2(2, 2)
+position = Vector2(68, 273)
+scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_yf5fn")
 animation = &"idle"
 frame_progress = 0.61829567
 script = ExtResource("2_br5il")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Yurei" unique_id=484918057]
-position = Vector2(102, 98)
+position = Vector2(70, 266.5)
 shape = SubResource("RectangleShape2D_57qmd")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=534501370]
