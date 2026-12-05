@@ -13,3 +13,11 @@ func _process(delta: float) -> void:
 func _on_distancia_mudou(metros) -> void:
 	text = str(metros) + " m"
 	pass
+
+
+func _on_ema_stamina_mudou(atual: Variant, maximo: Variant) -> void:
+	pass # Replace with function body.
+
+
+func _on_ema_distancia_mudou(metros: Variant) -> void:
+	pass # Replace with function body.
