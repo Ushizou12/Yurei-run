@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://dqc7rl10rtkr"]
 
-[ext_resource type="PackedScene" uid="uid://dyslvky3l7sfp" path="res://cenas/hud/hud.tscn" id="2_21t6f"]
-[ext_resource type="PackedScene" uid="uid://tuoe825r8nfb" path="res://cenas/player/ema.tscn" id="3_3qpax"]
-[ext_resource type="PackedScene" uid="uid://d2jo60rjcb603" path="res://cenas/mapa/mapa.tscn" id="3_fhl48"]
+[ext_resource type="PackedScene" uid="uid://bl1h7mm28840c" path="res://cenas/fundo/fundo.tscn" id="1_cwpxx"]
+[ext_resource type="PackedScene" uid="uid://dyslvky3l7sfp" path="res://cenas/HUD/hud.tscn" id="2_21t6f"]
+[ext_resource type="PackedScene" uid="uid://tuoe825r8nfb" path="res://cenas/Player/Ema.tscn" id="3_3qpax"]
+[ext_resource type="PackedScene" uid="uid://d2jo60rjcb603" path="res://cenas/Mapa/mapa.tscn" id="3_fhl48"]
 
 [node name="main" type="Node2D" unique_id=1541614038]
+
+[node name="fundo" parent="." unique_id=1844345204 instance=ExtResource("1_cwpxx")]
 
 [node name="ema" parent="." unique_id=586944796 instance=ExtResource("3_3qpax")]
 position = Vector2(-9, -15)
