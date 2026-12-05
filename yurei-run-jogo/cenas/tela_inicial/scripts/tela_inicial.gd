@@ -4,7 +4,6 @@ extends Control
 @onready var http_request: HTTPRequest = $HTTPRequest
 @onready var status_label: Label = $MarginContainer/VBoxContainer/status
 
-
 func _on_entrar_pressed() -> void:
 	var nickname = nickname_input.text.strip_edges()
 
@@ -31,7 +30,7 @@ func _on_entrar_pressed() -> void:
 		print("Erro HTTPRequest: ", erro)
 
 
-func _on_http_request_request_completed(
+func _on_http_request_completed(
 	result: int,
 	response_code: int,
 	headers: PackedStringArray,
@@ -66,3 +65,6 @@ func _on_http_request_request_completed(
 	Global.nickname = nickname
 
 	status_label.text = "Bem-vindo, " + nickname + "!"
+	
+	await get_tree().create_timer(0.8).timeout
+	get_tree().change_scene_to_file("uid://dqc7rl10rtkr")

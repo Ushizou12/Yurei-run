@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://d2jo60rjcb603"]
 
 [ext_resource type="Texture2D" uid="uid://gby7auv8pmxh" path="res://assets/img/tiles/tile-set-grama.png" id="1_4v8nc"]
+[ext_resource type="Texture2D" uid="uid://drxwy8d4cg4wp" path="res://assets/img/background/.png" id="2_3ssk5"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t36bm"]
 texture = ExtResource("1_4v8nc")
@@ -30,6 +31,66 @@ physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_t36bm")
 
 [node name="Mapa" type="Node2D" unique_id=1766674320]
+
+[node name="camada1" type="Parallax2D" parent="." unique_id=1866109728]
+scroll_scale = Vector2(0, 0)
+repeat_size = Vector2(960, 0)
+repeat_times = 3
+
+[node name="camada1" type="Sprite2D" parent="camada1" unique_id=612916700]
+scale = Vector2(2, 2)
+texture = ExtResource("2_3ssk5")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 480, 270)
+
+[node name="camada2" type="Parallax2D" parent="." unique_id=705264491]
+scroll_scale = Vector2(0.15, 0.15)
+repeat_size = Vector2(960, 0)
+repeat_times = 3
+
+[node name="camada2" type="Sprite2D" parent="camada2" unique_id=1737717804]
+scale = Vector2(2, 2)
+texture = ExtResource("2_3ssk5")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 270, 480, 270)
+
+[node name="camada3" type="Parallax2D" parent="." unique_id=815431809]
+scroll_scale = Vector2(0.3, 0.3)
+repeat_size = Vector2(960, 0)
+repeat_times = 3
+
+[node name="camada3" type="Sprite2D" parent="camada3" unique_id=516345334]
+scale = Vector2(2, 2)
+texture = ExtResource("2_3ssk5")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 540, 480, 270)
+
+[node name="camada4" type="Parallax2D" parent="." unique_id=1390003445]
+scroll_scale = Vector2(0.5, 0.5)
+repeat_size = Vector2(960, 0)
+repeat_times = 3
+
+[node name="camada4" type="Sprite2D" parent="camada4" unique_id=1384833579]
+scale = Vector2(2, 2)
+texture = ExtResource("2_3ssk5")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 810, 480, 270)
+
+[node name="camada5" type="Parallax2D" parent="." unique_id=1800734149]
+scroll_scale = Vector2(0.7, 0.7)
+repeat_size = Vector2(960, 0)
+repeat_times = 3
+
+[node name="camada5" type="Sprite2D" parent="camada5" unique_id=1714146580]
+scale = Vector2(2, 2)
+texture = ExtResource("2_3ssk5")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 1080, 480, 270)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1839420838]
 position = Vector2(-8, 141)

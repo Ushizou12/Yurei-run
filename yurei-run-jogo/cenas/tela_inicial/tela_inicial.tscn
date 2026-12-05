@@ -50,7 +50,7 @@ theme_override_font_sizes/font_size = 30
 placeholder_text = "Digite seu nome"
 expand_to_text_length = true
 
-[node name="Entrar" parent="MarginContainer/VBoxContainer" unique_id=515410037 instance=ExtResource("4_q53aj")]
+[node name="entrar" parent="MarginContainer/VBoxContainer" unique_id=515410037 instance=ExtResource("4_q53aj")]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -63,4 +63,5 @@ theme_override_fonts/font = ExtResource("2_q53aj")
 
 [node name="HTTPRequest" type="HTTPRequest" parent="." unique_id=893907303]
 
-[connection signal="request_completed" from="HTTPRequest" to="." method="_on_http_request_request_completed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/entrar" to="." method="_on_entrar_pressed"]
+[connection signal="request_completed" from="HTTPRequest" to="." method="_on_http_request_completed"]

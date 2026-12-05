@@ -9,7 +9,7 @@ var x_inicial: float
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
-const TETO_Y = -170.0
+const TETO_Y = -280.0
 
 const STAMINA_MAX = 100.0
 const GASTO_POR_SEGUNDO = 40.0
