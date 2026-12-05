@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cpcr5pyvj10tn"
-path="res://.godot/imported/graveyard.jpg-f90a5a091c20138b4e60268a11493bbf.ctex"
+uid="uid://ryjukm8rd1r"
+path="res://.godot/imported/Graveyard.jpg-3226f8b30b12d97014af94fce76a7241.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Img/graveyard.jpg"
-dest_files=["res://.godot/imported/graveyard.jpg-f90a5a091c20138b4e60268a11493bbf.ctex"]
+source_file="res://assets/Img/Graveyard.jpg"
+dest_files=["res://.godot/imported/Graveyard.jpg-3226f8b30b12d97014af94fce76a7241.ctex"]
 
 [params]
 

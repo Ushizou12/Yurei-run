@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dyslvky3l7sfp"]
+
+[ext_resource type="Texture2D" uid="uid://dejlkoc2c4y3o" path="res://assets/Img/HUD/Stamina-sheet.png" id="1_twlwa"]
+[ext_resource type="Script" path="res://cenas/yurei/scripts/chama_stamina.gd" id="2_vwd5w"]
+
+[node name="HUD" type="CanvasLayer" unique_id=336271997]
+
+[node name="ChamaStamina" type="Sprite2D" parent="." unique_id=281453131]
+position = Vector2(745, 70)
+scale = Vector2(3, 3)
+texture = ExtResource("1_twlwa")
+hframes = 17
+script = ExtResource("2_vwd5w")
