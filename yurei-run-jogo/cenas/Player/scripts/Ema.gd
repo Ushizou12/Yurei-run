@@ -2,6 +2,11 @@ extends CharacterBody2D
 
 signal stamina_mudou(atual, maximo)
 
+signal distancia_mudou(metros)
+
+const PIXELS_POR_METRO := 30.0
+var x_inicial: float
+
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 const TETO_Y = -170.0
@@ -11,6 +16,10 @@ const GASTO_POR_SEGUNDO = 40.0
 const RECARGA_POR_SEGUNDO = 60.0
 
 var stamina = STAMINA_MAX
+
+func _ready() -> void:
+	x_inicial = global_position.x # guardar a posição X inicial de global_position
+	pass
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -33,6 +42,10 @@ func _physics_process(delta: float) -> void:
 	velocity.x = SPEED
 
 	move_and_slide()
+	
+	var metros = (global_position.x - x_inicial) / PIXELS_POR_METRO
+	
+	distancia_mudou.emit(int(metros))
 	
 	if global_position.y < TETO_Y:
 		global_position.y = TETO_Y

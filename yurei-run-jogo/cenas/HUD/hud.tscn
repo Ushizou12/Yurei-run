@@ -1,13 +1,37 @@
 [gd_scene format=3 uid="uid://dyslvky3l7sfp"]
 
-[ext_resource type="Texture2D" uid="uid://dejlkoc2c4y3o" path="res://assets/Img/HUD/Stamina-sheet.png" id="1_twlwa"]
-[ext_resource type="Script" path="res://cenas/yurei/scripts/chama_stamina.gd" id="2_vwd5w"]
+[ext_resource type="Texture2D" uid="uid://dejlkoc2c4y3o" path="res://assets/img/hud/stamina-sheet.png" id="1_twlwa"]
+[ext_resource type="Script" uid="uid://bb5ao1mnae78x" path="res://cenas/hud/scripts/chama_stamina.gd" id="2_vwd5w"]
+[ext_resource type="FontFile" uid="uid://dlqrlt2gq4ad5" path="res://assets/fonts/upheavtt.ttf" id="3_yvfgk"]
+[ext_resource type="Script" uid="uid://csgm41s1024gs" path="res://cenas/hud/scripts/contadordistancia.gd" id="4_b5mm2"]
 
-[node name="HUD" type="CanvasLayer" unique_id=336271997]
+[sub_resource type="LabelSettings" id="LabelSettings_yvfgk"]
+font_size = 50
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 6
+shadow_color = Color(0, 0, 0, 1)
 
-[node name="ChamaStamina" type="Sprite2D" parent="." unique_id=281453131]
-position = Vector2(745, 70)
+[node name="hud" type="CanvasLayer" unique_id=336271997]
+
+[node name="chamastamina" type="Sprite2D" parent="." unique_id=281453131]
+position = Vector2(707.00006, 60)
 scale = Vector2(3, 3)
 texture = ExtResource("1_twlwa")
 hframes = 17
 script = ExtResource("2_vwd5w")
+
+[node name="contadordistancia" type="Label" parent="." unique_id=963637802]
+offset_left = 792.99994
+offset_top = 50.0
+offset_right = 875.99994
+offset_bottom = 96.0
+theme_override_colors/font_color = Color(0.019607844, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 1, 1)
+theme_override_constants/paragraph_spacing = 0
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_yvfgk")
+theme_override_font_sizes/font_size = 50
+text = "0 m"
+label_settings = SubResource("LabelSettings_yvfgk")
+horizontal_alignment = 2
+script = ExtResource("4_b5mm2")

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://tuoe825r8nfb"]
 
-[ext_resource type="Script" path="res://cenas/yurei/scripts/yurei.gd" id="1_hxmcn"]
-[ext_resource type="Texture2D" uid="uid://b1cy0uop0k00h" path="res://assets/Img/Ema/Ema-sheet.png" id="2_crof7"]
-[ext_resource type="Script" path="res://cenas/yurei/scripts/animated_sprite_2d.gd" id="3_487ph"]
+[ext_resource type="Script" uid="uid://bsg1efhpttpmt" path="res://cenas/player/scripts/ema.gd" id="1_hxmcn"]
+[ext_resource type="Texture2D" uid="uid://b1cy0uop0k00h" path="res://assets/img/ema/Ema-sheet.png" id="2_crof7"]
+[ext_resource type="Script" uid="uid://cmewhrwrwfckf" path="res://cenas/player/scripts/animated_sprite_2d.gd" id="3_487ph"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kwusf"]
 atlas = ExtResource("2_crof7")
@@ -106,7 +106,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
 size = Vector2(94, 121)
 
-[node name="Yurei" type="CharacterBody2D" unique_id=586944796]
+[node name="ema" type="CharacterBody2D" unique_id=586944796]
 script = ExtResource("1_hxmcn")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1563949112]
