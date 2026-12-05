@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b1cy0uop0k00h"
-path="res://.godot/imported/Ema-sheet.png-1ee0d6348aafe2b78794659acd716365.ctex"
+path="res://.godot/imported/ema-sheet.png-c957fcf0bbe300c72db5baef8badfce1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/img/ema/Ema-sheet.png"
-dest_files=["res://.godot/imported/Ema-sheet.png-1ee0d6348aafe2b78794659acd716365.ctex"]
+source_file="res://assets/img/ema/ema-sheet.png"
+dest_files=["res://.godot/imported/ema-sheet.png-c957fcf0bbe300c72db5baef8badfce1.ctex"]
 
 [params]
 

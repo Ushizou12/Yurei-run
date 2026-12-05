@@ -7,6 +7,7 @@
 [node name="main" type="Node2D" unique_id=1541614038]
 
 [node name="ema" parent="." unique_id=586944796 instance=ExtResource("3_3qpax")]
+position = Vector2(-9, -15)
 
 [node name="hud" parent="." unique_id=336271997 instance=ExtResource("2_21t6f")]
 
