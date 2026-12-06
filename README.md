@@ -64,7 +64,9 @@ No Windows: `mvnw.cmd spring-boot:run`. Também é possível executar `YureiRunA
 ### 4. Jogo
 
 1. Abra o Godot 4.7 e importe a pasta `yūrei-run-jogo` (arquivo `project.godot`).
-2. Com o backend em execução, aperte **F5**.
+2. Com o backend em execução, aperte **F5**. O jogo abre na tela inicial.
+3. Digite um nickname e clique em **Entrar**. Após o login, o jogo carrega a cena principal (`main`).
+4. Na cena principal, a personagem corre sozinha para a frente. Segure **Espaço** para voar (consome stamina; a stamina recarrega quando a personagem está no chão).
 
 O endereço do servidor está fixo como `http://localhost:8080` no script da tela inicial, então o backend precisa estar rodando na mesma máquina.
 
@@ -89,9 +91,12 @@ O endereço do servidor está fixo como `http://localhost:8080` no script da tel
 | Cadastro completo de Skin (incluir, editar, excluir, listar) | Implementado e testado |
 | Ranking Top 10 (tela e API) | Implementado `[A CONFIRMAR: teste]` |
 | Identificação do jogador pelo nickname (Godot → API → banco) | Implementado e testado |
+| Transição da tela inicial para a cena principal após o login | Implementado `[A CONFIRMAR: teste]` |
 | Registro de partida pela API (`/api/partidas`) | Implementado no backend; integração com o jogo ainda não feita |
-| Cena de teste do jogo (personagem animada e chão com tiles) | Em desenvolvimento |
-| Jogo jogável (corrida, obstáculos, game over) | **Não implementado** |
+| Cena principal do jogo (personagem animada, chão com tiles, câmera) | Implementado |
+| Corrida automática com contador de distância (HUD) | Implementado |
+| Voo com stamina (HUD com a chama de stamina) | Implementado |
+| Jogo jogável completo (obstáculos, inimigos, game over) | **Não implementado** |
 | Conversão de distância em moedas | Implementado no backend (1 moeda a cada 10 de distância, configurável em `app.moedas.razao`) |
 | Loja de skins (compra e equipar) | **Não implementado** |
 
@@ -99,9 +104,8 @@ O endereço do servidor está fixo como `http://localhost:8080` no script da tel
 
 Ideias de design do jogo, em ordem de prioridade:
 
-- **Corrida automática:** a personagem corre sozinha para a frente, com contador de distância em metros.
-- **Voo com stamina:** a personagem pode voar para cima, mas por tempo limitado, para não evitar todos os inimigos voando.
 - **Spawn contínuo de inimigos** conforme o jogador avança.
+- **Game over e envio da partida:** ao colidir com um inimigo, o jogo termina e envia a distância percorrida para `/api/partidas`, usando o `jogador_id` guardado no autoload `Global`.
 - **Final do jogo:** a fase termina quando o jogador atinge uma distância específica (`[A DEFINIR]`).
 - **Yokais inimigos** (meta de 5, se houver tempo):
   - **Shikigami:** carrega uma foice e ataca quando o jogador se aproxima.
@@ -113,4 +117,5 @@ Ideias de design do jogo, em ordem de prioridade:
 ## Limitações conhecidas
 
 - O endereço da API está fixo em `localhost:8080` no jogo.
-- Após o login, a tela inicial ainda não leva à tela do jogo.
+- A cena principal ainda não tem obstáculos nem game over, e a distância percorrida não é enviada ao backend.
+- Algumas pastas do projeto Godot têm maiúsculas (`Main`, `Player`, `HUD`), mas as referências nos arquivos usam minúsculas. Isso funciona no Windows, mas pode falhar no Linux e na exportação web.
