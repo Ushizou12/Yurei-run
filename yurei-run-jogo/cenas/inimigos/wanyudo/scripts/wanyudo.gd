@@ -2,6 +2,7 @@ extends Area2D
 
 @export var velocidade := 200.0       # quão rápido vem para a esquerda
 @export var forca_quique := 450.0     # impulso para cima a cada quique
+@export var raio := 50.0   # mesmo raio do CircleShape2D
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var colisao: CollisionShape2D = $CollisionShape2D
 
@@ -32,7 +33,7 @@ func _physics_process(delta: float) -> void:
 		global_position.y = y_chao
 		velocidade_y = -forca_quique
 		
-	
+	sprite.rotation -= (velocidade / raio) * delta
 
 func _on_body_entered(body: Node2D) -> void:
 	# TODO 9: se body está no grupo "jogador", chamar body.morrer()

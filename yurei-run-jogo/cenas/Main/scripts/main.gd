@@ -47,20 +47,24 @@ func encerrar_partida(_distancia: int = 0) -> void:
 
 	if erro != OK:
 		print("Erro ao enviar partida: ", erro)
+		voltar_para_titulo()
 
 
 func _on_registro_completo(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
 	if result != HTTPRequest.RESULT_SUCCESS:
 		print("Falha na conexão ao registrar partida.")
+		voltar_para_titulo()
 		return
 
 	# o backend responde 201 (Created) em caso de sucesso
 	if response_code != 201:
 		print("Erro ", response_code, ": ", body.get_string_from_utf8())
+		voltar_para_titulo()
 		return
 
 	var r = JSON.parse_string(body.get_string_from_utf8())
 	if typeof(r) != TYPE_DICTIONARY:
+		voltar_para_titulo()
 		return
 
 	Global.moedas = int(r.get("moedasTotais", 0))
@@ -71,5 +75,10 @@ func _on_registro_completo(result: int, response_code: int, _headers: PackedStri
 	print("Moedas totais: ", Global.moedas)
 	print("Novo recorde? ", r.get("novoRecorde", false))
 	
+	voltar_para_titulo()
+
+func voltar_para_titulo():
 	await get_tree().create_timer(0.8).timeout
 	get_tree().change_scene_to_file("uid://burgjdfbdpd4c")
+	
+ 
