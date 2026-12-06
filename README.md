@@ -7,7 +7,7 @@ A personagem **Yurei** (uma fantasma) corre para a frente enquanto yokais surgem
 ## Integrantes
 
 - Nicolas Paulo Portulan de Araujo
-- `[A CONFIRMAR: nome do colega]`
+- Matheus Nascimento Evangelista
 
 ## Tecnologias
 
