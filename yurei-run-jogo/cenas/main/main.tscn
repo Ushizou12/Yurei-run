@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cgh2kymdqbblm" path="res://cenas/main/scripts/main.gd" id="1_21t6f"]
 [ext_resource type="PackedScene" uid="uid://dyslvky3l7sfp" path="res://cenas/hud/hud.tscn" id="2_21t6f"]
-[ext_resource type="PackedScene" uid="uid://cwnxhqj8xwrvl" path="res://cenas/player/ema.tscn" id="3_3qpax"]
+[ext_resource type="PackedScene" uid="uid://ddvibsubpn1vb" path="res://cenas/player/ema.tscn" id="3_3qpax"]
 [ext_resource type="PackedScene" uid="uid://d2jo60rjcb603" path="res://cenas/mapa/mapa.tscn" id="3_fhl48"]
 [ext_resource type="PackedScene" uid="uid://btnhnrnfmehgd" path="res://cenas/inimigos/wanyudo/wanyudo.tscn" id="5_fhl48"]
 

@@ -13,7 +13,7 @@ func _ready() -> void:
 	# TODO 1: guardar em y_chao a posição Y em que a roda nasceu (global_position.y)
 	y_chao = global_position.y
 	# TODO 2: começar já subindo (velocidade_y recebe o impulso, para cima é NEGATIVO)
-	velocidade_y = forca_quique
+	velocidade_y = -forca_quique
 	# TODO 3: tocar a animação "girar" no AnimatedSprite2D
 	sprite.play("girar")
 	# TODO 4: conectar o sinal body_entered a _on_body_entered
@@ -30,7 +30,7 @@ func _physics_process(delta: float) -> void:
 	#         e reaplicar o impulso para cima (isso é o quique)
 	if(global_position.y > y_chao):
 		global_position.y = y_chao
-		forca_quique
+		velocidade_y = -forca_quique
 		
 	
 

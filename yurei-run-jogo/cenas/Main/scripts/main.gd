@@ -15,8 +15,7 @@ func _ready() -> void:
 
 	ema.distancia_mudou.connect(_on_distancia_mudou)
 	ema.morreu.connect(encerrar_partida)
-
-
+	
 func _on_distancia_mudou(metros: int) -> void:
 	distancia_atual = metros
 
@@ -28,7 +27,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		encerrar_partida()
 
 
-func encerrar_partida() -> void:
+func encerrar_partida(_distancia: int = 0) -> void:
 	if partida_encerrada:
 		return # evita enviar a mesma partida duas vezes
 	partida_encerrada = true
@@ -71,3 +70,6 @@ func _on_registro_completo(result: int, response_code: int, _headers: PackedStri
 	print("Moedas ganhas: ", int(r.get("moedasGanhas", 0)))
 	print("Moedas totais: ", Global.moedas)
 	print("Novo recorde? ", r.get("novoRecorde", false))
+	
+	await get_tree().create_timer(0.8).timeout
+	get_tree().change_scene_to_file("uid://burgjdfbdpd4c")
