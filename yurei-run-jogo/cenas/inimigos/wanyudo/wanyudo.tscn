@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://btnhnrnfmehgd"]
+
+[ext_resource type="Script" uid="uid://cm6nq02sj1dhe" path="res://cenas/inimigos/wanyudo/scripts/wanyudo.gd" id="1_sjt4l"]
+[ext_resource type="Texture2D" uid="uid://bh0lbuvbv250g" path="res://assets/img/inimigos/wanyudo.png" id="2_i1r5b"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v8pku"]
+atlas = ExtResource("2_i1r5b")
+region = Rect2(0, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l5vk5"]
+atlas = ExtResource("2_i1r5b")
+region = Rect2(32, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mal6u"]
+atlas = ExtResource("2_i1r5b")
+region = Rect2(64, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ypj76"]
+atlas = ExtResource("2_i1r5b")
+region = Rect2(96, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v2fql"]
+atlas = ExtResource("2_i1r5b")
+region = Rect2(128, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_31lfq"]
+atlas = ExtResource("2_i1r5b")
+region = Rect2(160, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cfyf3"]
+atlas = ExtResource("2_i1r5b")
+region = Rect2(192, 0, 32, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wr6es"]
+atlas = ExtResource("2_i1r5b")
+region = Rect2(224, 0, 32, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_57qmd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v8pku")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l5vk5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mal6u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ypj76")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v2fql")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_31lfq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cfyf3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wr6es")
+}],
+"loop": 1,
+"name": &"girar",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 32.0
+
+[node name="wanyudo" type="Area2D" unique_id=1679828064]
+script = ExtResource("1_sjt4l")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=914040380]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_57qmd")
+animation = &"girar"
+frame_progress = 0.6934762
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1963617685]
+position = Vector2(-1, 4)
+shape = SubResource("CircleShape2D_g4v7s")

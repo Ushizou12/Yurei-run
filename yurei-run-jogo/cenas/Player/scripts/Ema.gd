@@ -1,8 +1,11 @@
 extends CharacterBody2D
 
 signal stamina_mudou(atual, maximo)
-
 signal distancia_mudou(metros)
+signal morreu(distancia)
+
+var morta := false
+var distancia_atual := 0
 
 const PIXELS_POR_METRO := 30.0
 var x_inicial: float
@@ -19,7 +22,8 @@ var stamina = STAMINA_MAX
 
 func _ready() -> void:
 	x_inicial = global_position.x # guardar a posição X inicial de global_position
-	pass
+	add_to_group("jogador")
+	
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -44,9 +48,21 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 	var metros = (global_position.x - x_inicial) / PIXELS_POR_METRO
-	
+	distancia_atual = int(metros)
 	distancia_mudou.emit(int(metros))
 	
 	if global_position.y < TETO_Y:
 		global_position.y = TETO_Y
 		velocity.y = 0
+		
+func morrer() -> void:
+	# TODO: se já está morta, sair da função (return), para não morrer duas vezes
+	if(morta == true):
+		return
+	# TODO: marcar morta = true
+	morta = true
+	set_physics_process(false)
+	# TODO: parar o movimento (set_physics_process(false))
+	# TODO: emitir o sinal morreu com distancia_atual
+	morreu.emit(distancia_atual)
+	

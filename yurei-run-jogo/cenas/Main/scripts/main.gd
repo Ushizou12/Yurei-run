@@ -1,0 +1,73 @@
+extends Node2D
+
+@onready var ema = $ema
+
+var http: HTTPRequest
+var distancia_atual: int = 0
+var partida_encerrada: bool = false
+
+
+func _ready() -> void:
+	# cria o HTTPRequest por código (não precisa mexer na cena)
+	http = HTTPRequest.new()
+	add_child(http)
+	http.request_completed.connect(_on_registro_completo)
+
+	ema.distancia_mudou.connect(_on_distancia_mudou)
+	ema.morreu.connect(encerrar_partida)
+
+
+func _on_distancia_mudou(metros: int) -> void:
+	distancia_atual = metros
+
+
+# TEMPORÁRIO: Esc encerra a partida, só para testar o envio.
+# Remova quando os inimigos chamarem ema.morreu.emit()
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		encerrar_partida()
+
+
+func encerrar_partida() -> void:
+	if partida_encerrada:
+		return # evita enviar a mesma partida duas vezes
+	partida_encerrada = true
+	ema.set_physics_process(false) # para a personagem
+
+	var dados = {
+		"jogadorId": Global.jogador_id,
+		"distancia": distancia_atual
+	}
+
+	var erro = http.request(
+		"http://localhost:8080/api/partidas",
+		["Content-Type: application/json"],
+		HTTPClient.METHOD_POST,
+		JSON.stringify(dados)
+	)
+
+	if erro != OK:
+		print("Erro ao enviar partida: ", erro)
+
+
+func _on_registro_completo(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
+	if result != HTTPRequest.RESULT_SUCCESS:
+		print("Falha na conexão ao registrar partida.")
+		return
+
+	# o backend responde 201 (Created) em caso de sucesso
+	if response_code != 201:
+		print("Erro ", response_code, ": ", body.get_string_from_utf8())
+		return
+
+	var r = JSON.parse_string(body.get_string_from_utf8())
+	if typeof(r) != TYPE_DICTIONARY:
+		return
+
+	Global.moedas = int(r.get("moedasTotais", 0))
+	Global.melhor_score = int(r.get("melhorScore", 0))
+
+	print("Distância: ", int(r.get("distancia", 0)))
+	print("Moedas ganhas: ", int(r.get("moedasGanhas", 0)))
+	print("Moedas totais: ", Global.moedas)
+	print("Novo recorde? ", r.get("novoRecorde", false))

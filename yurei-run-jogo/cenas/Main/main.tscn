@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://dqc7rl10rtkr"]
 
+[ext_resource type="Script" uid="uid://cgh2kymdqbblm" path="res://cenas/main/scripts/main.gd" id="1_21t6f"]
 [ext_resource type="PackedScene" uid="uid://dyslvky3l7sfp" path="res://cenas/hud/hud.tscn" id="2_21t6f"]
 [ext_resource type="PackedScene" uid="uid://cwnxhqj8xwrvl" path="res://cenas/player/ema.tscn" id="3_3qpax"]
 [ext_resource type="PackedScene" uid="uid://d2jo60rjcb603" path="res://cenas/mapa/mapa.tscn" id="3_fhl48"]
+[ext_resource type="PackedScene" uid="uid://btnhnrnfmehgd" path="res://cenas/inimigos/wanyudo/wanyudo.tscn" id="5_fhl48"]
 
 [node name="main" type="Node2D" unique_id=1541614038]
+script = ExtResource("1_21t6f")
 
 [node name="hud" parent="." unique_id=336271997 instance=ExtResource("2_21t6f")]
 
@@ -12,6 +15,9 @@
 
 [node name="ema" parent="." unique_id=586944796 instance=ExtResource("3_3qpax")]
 position = Vector2(-9, -27)
+
+[node name="wanyudo" parent="." unique_id=1679828064 instance=ExtResource("5_fhl48")]
+position = Vector2(2271, 361)
 
 [connection signal="distancia_mudou" from="ema" to="hud/contadordistancia" method="_on_distancia_mudou"]
 [connection signal="stamina_mudou" from="ema" to="hud/chamastamina" method="_on_stamina_mudou"]

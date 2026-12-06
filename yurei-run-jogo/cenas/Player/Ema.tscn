@@ -106,10 +106,11 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_57qmd"]
 size = Vector2(94, 121)
 
-[node name="ema" type="CharacterBody2D" unique_id=586944796]
+[node name="ema" type="CharacterBody2D" unique_id=586944796 groups=["jogador"]]
 script = ExtResource("1_hxmcn")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1563949112]
+modulate = Color(0.56119597, 0.8617083, 0.83308804, 1)
 position = Vector2(64, 367)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_yf5fn")
