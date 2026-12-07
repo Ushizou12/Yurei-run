@@ -32,6 +32,7 @@ func encerrar_partida(_distancia: int = 0) -> void:
 		return # evita enviar a mesma partida duas vezes
 	partida_encerrada = true
 	ema.set_physics_process(false) # para a personagem
+	$GeradorInimigos.ativo = false # para o gerador de inimigos
 
 	var dados = {
 		"jogadorId": Global.jogador_id,
