@@ -1,6 +1,7 @@
 extends Node2D
 
 @onready var ema = $ema
+@onready var musica_partida: AudioStreamPlayer = $MusicaPartida
 
 var http: HTTPRequest
 var distancia_atual: int = 0
@@ -16,6 +17,9 @@ func _ready() -> void:
 	ema.distancia_mudou.connect(_on_distancia_mudou)
 	ema.morreu.connect(encerrar_partida)
 	
+	# Inicia a música da partida
+	musica_partida.play()
+	
 func _on_distancia_mudou(metros: int) -> void:
 	distancia_atual = metros
 
@@ -30,6 +34,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func encerrar_partida(_distancia: int = 0) -> void:
 	if partida_encerrada:
 		return # evita enviar a mesma partida duas vezes
+	musica_partida.stop() # para a musica
 	partida_encerrada = true
 	ema.set_physics_process(false) # para a personagem
 	$GeradorInimigos.ativo = false # para o gerador de inimigos

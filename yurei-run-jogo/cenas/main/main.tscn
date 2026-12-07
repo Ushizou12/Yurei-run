@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://d2jo60rjcb603" path="res://cenas/mapa/mapa.tscn" id="3_x04rp"]
 [ext_resource type="PackedScene" uid="uid://ddvibsubpn1vb" path="res://cenas/player/ema.tscn" id="4_6i47d"]
 [ext_resource type="Script" uid="uid://clqdbvkktebvg" path="res://cenas/inimigos/scripts/gerador_inimigos.gd" id="5_1sx8m"]
+[ext_resource type="AudioStream" uid="uid://c8agm112a564r" path="res://assets/audio/musica/spookyscaryskeletons.mp3" id="6_4nob2"]
 
 [node name="main" type="Node2D" unique_id=1541614038]
 script = ExtResource("1_fhl48")
@@ -18,6 +19,11 @@ position = Vector2(-9, -27)
 
 [node name="GeradorInimigos" type="Node" parent="." unique_id=1024469584]
 script = ExtResource("5_1sx8m")
+
+[node name="MusicaPartida" type="AudioStreamPlayer" parent="." unique_id=505810069]
+stream = ExtResource("6_4nob2")
+volume_db = -5.0
+parameters/looping = true
 
 [connection signal="distancia_mudou" from="ema" to="hud/contadordistancia" method="_on_distancia_mudou"]
 [connection signal="stamina_mudou" from="ema" to="hud/chamastamina" method="_on_stamina_mudou"]

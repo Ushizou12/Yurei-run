@@ -12,6 +12,10 @@ outline_color = Color(0, 0, 0, 1)
 shadow_size = 13
 shadow_color = Color(0, 0, 0, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y00fm"]
+bg_color = Color(0.08235294, 0.08235294, 0.08235294, 0.9490196)
+corner_detail = 5
+
 [node name="TelaInicial" type="TextureRect" unique_id=984300474]
 anchors_preset = 15
 anchor_right = 1.0
@@ -82,6 +86,7 @@ offset_right = 57.5
 offset_bottom = 47.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_y00fm")
 
 [node name="MarginContainer" type="MarginContainer" parent="PainelRanking" unique_id=2030971181]
 layout_mode = 2
