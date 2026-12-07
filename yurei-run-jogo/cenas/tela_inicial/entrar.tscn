@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://cp5aqkr2yh8rc"]
 
+[ext_resource type="FontFile" uid="uid://dlqrlt2gq4ad5" path="res://assets/Fonts/upheavtt.ttf" id="1_dgrhd"]
+
 [node name="Entrar" type="Button" unique_id=515410037]
 offset_right = 99.0
 offset_bottom = 50.0
+theme_override_fonts/font = ExtResource("1_dgrhd")
 theme_override_font_sizes/font_size = 30
 text = "Entrar"

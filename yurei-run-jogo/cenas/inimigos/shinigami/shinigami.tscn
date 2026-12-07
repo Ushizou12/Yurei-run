@@ -214,16 +214,16 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
-size = Vector2(150, 60)
+size = Vector2(200, 90)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_riqys"]
-size = Vector2(120, 42)
+size = Vector2(180, 51)
 
 [node name="Shinigami" type="Node2D" unique_id=1414284304]
 script = ExtResource("1_e71u5")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=832057261]
-scale = Vector2(2, 2)
+scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_bhunq")
 animation = &"ataque"
 frame = 13
@@ -232,11 +232,11 @@ frame_progress = 1.0
 [node name="ZonaDeteccao" type="Area2D" parent="." unique_id=1406364597]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaDeteccao" unique_id=2060458036]
-position = Vector2(-75, -10)
+position = Vector2(-100, -15)
 shape = SubResource("RectangleShape2D_bhunq")
 
 [node name="ZonaCorte" type="Area2D" parent="." unique_id=554887360]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaCorte" unique_id=255884938]
-position = Vector2(-6, -1)
+position = Vector2(-9, -1.5)
 shape = SubResource("RectangleShape2D_riqys")

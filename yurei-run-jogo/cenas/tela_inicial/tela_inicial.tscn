@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://burgjdfbdpd4c"]
 
-[ext_resource type="Texture2D" uid="uid://ryjukm8rd1r" path="res://assets/img/graveyard.jpg" id="1_q53aj"]
+[ext_resource type="Texture2D" uid="uid://ryjukm8rd1r" path="res://assets/Img/graveyard.jpg" id="1_q53aj"]
 [ext_resource type="Script" uid="uid://bx3ab18jrlww2" path="res://cenas/tela_inicial/scripts/tela_inicial.gd" id="2_7e2g1"]
-[ext_resource type="FontFile" uid="uid://dlqrlt2gq4ad5" path="res://assets/fonts/upheavtt.ttf" id="2_q53aj"]
+[ext_resource type="FontFile" uid="uid://dlqrlt2gq4ad5" path="res://assets/Fonts/upheavtt.ttf" id="2_q53aj"]
 [ext_resource type="PackedScene" uid="uid://cp5aqkr2yh8rc" path="res://cenas/tela_inicial/entrar.tscn" id="4_q53aj"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_qtomq"]
@@ -54,7 +54,12 @@ expand_to_text_length = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_fonts/font = ExtResource("2_q53aj")
+
+[node name="ranking" parent="MarginContainer/VBoxContainer" unique_id=1636217878 instance=ExtResource("4_q53aj")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Ranking"
 
 [node name="status" type="Label" parent="MarginContainer/VBoxContainer" unique_id=344363489]
 layout_mode = 2
@@ -62,6 +67,58 @@ size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("2_q53aj")
 
 [node name="HTTPRequest" type="HTTPRequest" parent="." unique_id=893907303]
+
+[node name="PainelRanking" type="PanelContainer" parent="." unique_id=102629873]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -57.5
+offset_top = -47.0
+offset_right = 57.5
+offset_bottom = 47.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PainelRanking" unique_id=2030971181]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PainelRanking/MarginContainer" unique_id=1021171824]
+layout_mode = 2
+
+[node name="TituloRanking" type="Label" parent="PainelRanking/MarginContainer/VBoxContainer" unique_id=1204434302]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_q53aj")
+theme_override_font_sizes/font_size = 40
+text = "Ranking"
+horizontal_alignment = 1
+
+[node name="ListaRanking" type="GridContainer" parent="PainelRanking/MarginContainer/VBoxContainer" unique_id=162917875]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/h_separation = 40
+theme_override_constants/v_separation = 4
+columns = 3
+
+[node name="StatusRanking" type="Label" parent="PainelRanking/MarginContainer/VBoxContainer" unique_id=370173690]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_q53aj")
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="voltar" parent="PainelRanking/MarginContainer/VBoxContainer" unique_id=463699227 instance=ExtResource("4_q53aj")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Voltar"
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/entrar" to="." method="_on_entrar_pressed"]
 [connection signal="request_completed" from="HTTPRequest" to="." method="_on_http_request_completed"]
