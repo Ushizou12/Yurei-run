@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bh0lbuvbv250g"
-path="res://.godot/imported/wanyudo.png-636e0d3b4b2f76e47b5b098ba34ec773.ctex"
+uid="uid://blf15n2yl43gh"
+path="res://.godot/imported/shinigami-idle.png-165451bee9999694177479409c3fe194.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Img/inimigos/wanyudo.png"
-dest_files=["res://.godot/imported/wanyudo.png-636e0d3b4b2f76e47b5b098ba34ec773.ctex"]
+source_file="res://assets/img/inimigos/shinigami/shinigami-idle.png"
+dest_files=["res://.godot/imported/shinigami-idle.png-165451bee9999694177479409c3fe194.ctex"]
 
 [params]
 

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://btnhnrnfmehgd"]
 
 [ext_resource type="Script" uid="uid://cm6nq02sj1dhe" path="res://cenas/inimigos/wanyudo/scripts/wanyudo.gd" id="1_sjt4l"]
-[ext_resource type="Texture2D" uid="uid://bh0lbuvbv250g" path="res://assets/img/inimigos/wanyudo.png" id="2_i1r5b"]
+[ext_resource type="Texture2D" uid="uid://bh0lbuvbv250g" path="res://assets/img/inimigos/wanyudo/wanyudo.png" id="2_i1r5b"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_v8pku"]
 atlas = ExtResource("2_i1r5b")
