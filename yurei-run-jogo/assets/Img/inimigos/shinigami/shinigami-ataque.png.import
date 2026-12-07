@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b3psio40gqlqf"
-path="res://.godot/imported/shinigami-ataque.png-bb4440f9898fba5f157984f6271db45d.ctex"
+path="res://.godot/imported/shinigami-ataque.png-e8932854867fcfd0336b1230fd0cd56c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Img/inimigos/shinigami/shinigami-ataque.png"
-dest_files=["res://.godot/imported/shinigami-ataque.png-bb4440f9898fba5f157984f6271db45d.ctex"]
+source_file="res://assets/img/inimigos/shinigami/shinigami-ataque.png"
+dest_files=["res://.godot/imported/shinigami-ataque.png-e8932854867fcfd0336b1230fd0cd56c.ctex"]
 
 [params]
 

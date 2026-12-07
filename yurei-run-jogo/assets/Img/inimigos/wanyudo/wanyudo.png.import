@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bh0lbuvbv250g"
-path="res://.godot/imported/wanyudo.png-9f4a766b8b3f9dd90ad893f68a8200f5.ctex"
+path="res://.godot/imported/wanyudo.png-214d0dd8426ed352b655fee78c58d5df.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Img/inimigos/wanyudo/wanyudo.png"
-dest_files=["res://.godot/imported/wanyudo.png-9f4a766b8b3f9dd90ad893f68a8200f5.ctex"]
+source_file="res://assets/img/inimigos/wanyudo/wanyudo.png"
+dest_files=["res://.godot/imported/wanyudo.png-214d0dd8426ed352b655fee78c58d5df.ctex"]
 
 [params]
 

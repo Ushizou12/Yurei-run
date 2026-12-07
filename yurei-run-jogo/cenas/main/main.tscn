@@ -1,23 +1,23 @@
 [gd_scene format=3 uid="uid://dqc7rl10rtkr"]
 
-[ext_resource type="Script" uid="uid://cgh2kymdqbblm" path="res://cenas/Main/scripts/main.gd" id="1_21t6f"]
-[ext_resource type="PackedScene" uid="uid://dyslvky3l7sfp" path="res://cenas/hud/hud.tscn" id="2_21t6f"]
-[ext_resource type="PackedScene" uid="uid://ddvibsubpn1vb" path="res://cenas/player/Ema.tscn" id="3_3qpax"]
-[ext_resource type="PackedScene" uid="uid://d2jo60rjcb603" path="res://cenas/Mapa/mapa.tscn" id="3_fhl48"]
-[ext_resource type="Script" uid="uid://clqdbvkktebvg" path="res://cenas/inimigos/scripts/gerador_inimigos.gd" id="5_x271c"]
+[ext_resource type="Script" uid="uid://cgh2kymdqbblm" path="res://cenas/main/scripts/main.gd" id="1_fhl48"]
+[ext_resource type="PackedScene" uid="uid://dyslvky3l7sfp" path="res://cenas/hud/hud.tscn" id="2_4nob2"]
+[ext_resource type="PackedScene" uid="uid://d2jo60rjcb603" path="res://cenas/mapa/mapa.tscn" id="3_x04rp"]
+[ext_resource type="PackedScene" uid="uid://ddvibsubpn1vb" path="res://cenas/player/ema.tscn" id="4_6i47d"]
+[ext_resource type="Script" uid="uid://clqdbvkktebvg" path="res://cenas/inimigos/scripts/gerador_inimigos.gd" id="5_1sx8m"]
 
 [node name="main" type="Node2D" unique_id=1541614038]
-script = ExtResource("1_21t6f")
+script = ExtResource("1_fhl48")
 
-[node name="hud" parent="." unique_id=336271997 instance=ExtResource("2_21t6f")]
+[node name="hud" parent="." unique_id=336271997 instance=ExtResource("2_4nob2")]
 
-[node name="Mapa" parent="." unique_id=1766674320 instance=ExtResource("3_fhl48")]
+[node name="Mapa" parent="." unique_id=1766674320 instance=ExtResource("3_x04rp")]
 
-[node name="ema" parent="." unique_id=586944796 instance=ExtResource("3_3qpax")]
+[node name="ema" parent="." unique_id=586944796 instance=ExtResource("4_6i47d")]
 position = Vector2(-9, -27)
 
 [node name="GeradorInimigos" type="Node" parent="." unique_id=1024469584]
-script = ExtResource("5_x271c")
+script = ExtResource("5_1sx8m")
 
 [connection signal="distancia_mudou" from="ema" to="hud/contadordistancia" method="_on_distancia_mudou"]
 [connection signal="stamina_mudou" from="ema" to="hud/chamastamina" method="_on_stamina_mudou"]

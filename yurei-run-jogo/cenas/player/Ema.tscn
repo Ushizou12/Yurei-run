@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ddvibsubpn1vb"]
 
-[ext_resource type="Script" uid="uid://be4n02tey0vn" path="res://cenas/player/scripts/ema.gd" id="1_hxmcn"]
+[ext_resource type="Script" uid="uid://wb71mxi6efev" path="res://cenas/player/scripts/ema.gd" id="1_hxmcn"]
 [ext_resource type="Texture2D" uid="uid://b1cy0uop0k00h" path="res://assets/img/ema/ema-sheet.png" id="2_crof7"]
 [ext_resource type="Script" uid="uid://cmewhrwrwfckf" path="res://cenas/player/scripts/animated_sprite_2d.gd" id="3_487ph"]
 

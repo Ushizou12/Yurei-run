@@ -40,7 +40,7 @@ func encerrar_partida(_distancia: int = 0) -> void:
 	}
 
 	var erro = http.request(
-		"http://localhost:8080/api/partidas",
+		Global.url_api + "/api/partidas",
 		["Content-Type: application/json"],
 		HTTPClient.METHOD_POST,
 		JSON.stringify(dados)

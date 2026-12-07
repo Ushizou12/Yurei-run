@@ -2,7 +2,6 @@ extends Control
 
 const FONTE = preload("uid://dlqrlt2gq4ad5")   # upheavtt.ttf, a mesma fonte da tela
 const TAMANHO_FONTE := 22
-const URL_RANKING := "http://localhost:8080/api/rankings"
 
 @onready var nickname_input: LineEdit = $MarginContainer/VBoxContainer/nickname
 @onready var http_request: HTTPRequest = $HTTPRequest
@@ -44,7 +43,7 @@ func _on_entrar_pressed() -> void:
 	var headers = ["Content-Type: application/json"]
 
 	var erro = http_request.request(
-		"http://localhost:8080/api/jogadores",
+		Global.url_api + "/api/jogadores",
 		headers,
 		HTTPClient.METHOD_POST,
 		json
@@ -103,7 +102,7 @@ func _on_ranking_pressed() -> void:
 	status_ranking.text = "Carregando..."
 	botao_ranking.disabled = true   # evita pedir duas vezes ao mesmo tempo
 
-	var erro := http_ranking.request(URL_RANKING)
+	var erro := http_ranking.request(Global.url_api + "/api/rankings")
 	if erro != OK:
 		status_ranking.text = "Erro ao pedir o ranking!"
 		botao_ranking.disabled = false

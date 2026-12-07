@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://gby7auv8pmxh"
-path="res://.godot/imported/Tile-set-grama.png-5bc7ac3d8e24e8dd909f6400f7f11378.ctex"
+path="res://.godot/imported/Tile-set-grama.png-cdf6dbbf14b492b84a3c9390e0bf1924.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Img/Tiles/Tile-set-grama.png"
-dest_files=["res://.godot/imported/Tile-set-grama.png-5bc7ac3d8e24e8dd909f6400f7f11378.ctex"]
+source_file="res://assets/img/tiles/Tile-set-grama.png"
+dest_files=["res://.godot/imported/Tile-set-grama.png-cdf6dbbf14b492b84a3c9390e0bf1924.ctex"]
 
 [params]
 

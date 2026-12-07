@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://d2jo60rjcb603"]
 
-[ext_resource type="Texture2D" uid="uid://gby7auv8pmxh" path="res://assets/Img/Tiles/Tile-set-grama.png" id="1_4v8nc"]
-[ext_resource type="Texture2D" uid="uid://drxwy8d4cg4wp" path="res://assets/Img/background/.png" id="2_3ssk5"]
-[ext_resource type="Script" uid="uid://dlud8wo2schp4" path="res://cenas/Mapa/scripts/mapa.gd" id="3_hc6pq"]
+[ext_resource type="Texture2D" uid="uid://gby7auv8pmxh" path="res://assets/img/tiles/Tile-set-grama.png" id="1_4v8nc"]
+[ext_resource type="Texture2D" uid="uid://drxwy8d4cg4wp" path="res://assets/img/background/fundo.png" id="2_3ssk5"]
+[ext_resource type="Script" uid="uid://dlud8wo2schp4" path="res://cenas/mapa/scripts/mapa.gd" id="3_hc6pq"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t36bm"]
 texture = ExtResource("1_4v8nc")

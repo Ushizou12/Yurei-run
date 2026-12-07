@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://di8s7ci0cng8w"]
 
 [ext_resource type="Script" uid="uid://c5xnby3da0ti4" path="res://cenas/inimigos/shinigami/scripts/shinigami.gd" id="1_e71u5"]
-[ext_resource type="Texture2D" uid="uid://b3psio40gqlqf" path="res://assets/Img/inimigos/shinigami/shinigami-ataque.png" id="1_fxosb"]
-[ext_resource type="Texture2D" uid="uid://blf15n2yl43gh" path="res://assets/Img/inimigos/shinigami/shinigami-idle.png" id="2_e71u5"]
+[ext_resource type="Texture2D" uid="uid://b3psio40gqlqf" path="res://assets/img/inimigos/shinigami/shinigami-ataque.png" id="1_fxosb"]
+[ext_resource type="Texture2D" uid="uid://blf15n2yl43gh" path="res://assets/img/inimigos/shinigami/shinigami-idle.png" id="2_e71u5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0unfs"]
 atlas = ExtResource("1_fxosb")

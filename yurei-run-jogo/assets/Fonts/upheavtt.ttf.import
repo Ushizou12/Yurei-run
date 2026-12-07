@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://dlqrlt2gq4ad5"
-path="res://.godot/imported/upheavtt.ttf-c0e663297ba236520aee25d6a329d882.fontdata"
+path="res://.godot/imported/upheavtt.ttf-8c9087e50be786eb288b1a49d4b7844a.fontdata"
 
 [deps]
 
-source_file="res://assets/Fonts/upheavtt.ttf"
-dest_files=["res://.godot/imported/upheavtt.ttf-c0e663297ba236520aee25d6a329d882.fontdata"]
+source_file="res://assets/fonts/upheavtt.ttf"
+dest_files=["res://.godot/imported/upheavtt.ttf-8c9087e50be786eb288b1a49d4b7844a.fontdata"]
 
 [params]
 

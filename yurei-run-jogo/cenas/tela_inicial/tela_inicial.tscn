@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://burgjdfbdpd4c"]
 
-[ext_resource type="Texture2D" uid="uid://ryjukm8rd1r" path="res://assets/Img/graveyard.jpg" id="1_q53aj"]
+[ext_resource type="Texture2D" uid="uid://ryjukm8rd1r" path="res://assets/img/graveyard.jpg" id="1_q53aj"]
 [ext_resource type="Script" uid="uid://bx3ab18jrlww2" path="res://cenas/tela_inicial/scripts/tela_inicial.gd" id="2_7e2g1"]
-[ext_resource type="FontFile" uid="uid://dlqrlt2gq4ad5" path="res://assets/Fonts/upheavtt.ttf" id="2_q53aj"]
+[ext_resource type="FontFile" uid="uid://dlqrlt2gq4ad5" path="res://assets/fonts/upheavtt.ttf" id="2_q53aj"]
 [ext_resource type="PackedScene" uid="uid://cp5aqkr2yh8rc" path="res://cenas/tela_inicial/entrar.tscn" id="4_q53aj"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_qtomq"]
