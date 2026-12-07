@@ -13,3 +13,6 @@ func _ready() -> void:
 	# No navegador, usa o mesmo endereço de onde o jogo foi carregado
 	if OS.has_feature("web"):
 		url_api = JavaScriptBridge.eval("window.location.origin")
+		print("ENDEREÇO DA API: ", url_api)
+	#if OS.has_feature("web"):
+		#url_api = "https://ENDERECO-DO-SEU-BACKEND"

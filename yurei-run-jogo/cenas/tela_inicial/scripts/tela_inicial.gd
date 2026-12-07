@@ -42,6 +42,8 @@ func _on_entrar_pressed() -> void:
 	var json = JSON.stringify(dados)
 	var headers = ["Content-Type: application/json"]
 
+	print("URL DA REQUISIÇÃO: ", Global.url_api + "/api/jogadores")
+
 	var erro = http_request.request(
 		Global.url_api + "/api/jogadores",
 		headers,
@@ -63,6 +65,7 @@ func _on_http_request_completed(
 
 	print("Resultado: ", result)
 	print("Código HTTP: ", response_code)
+	print("Resposta completa: ", body.get_string_from_utf8())
 
 	if result != HTTPRequest.RESULT_SUCCESS:
 		status_label.text = "Falha na conexão!"
@@ -80,6 +83,7 @@ func _on_http_request_completed(
 		return
 
 	var jogador_id = resposta.get("id", 0)
+	print("ID recebido pelo jogo: ", jogador_id)
 	var nickname = resposta.get("nickname", "")
 
 	print("ID do jogador: ", jogador_id)
@@ -90,8 +94,17 @@ func _on_http_request_completed(
 
 	status_label.text = "Bem-vindo, " + nickname + "!"
 
+	status_label.text = "Bem-vindo, " + nickname + "!"
+
 	await get_tree().create_timer(0.8).timeout
-	get_tree().change_scene_to_file("uid://dqc7rl10rtkr")
+
+	print("Tentando abrir a cena principal...")
+
+	var erro_cena = get_tree().change_scene_to_file(
+    	"res://cenas/main/main.tscn"
+	)
+
+	print("Resultado da mudança de cena: ", erro_cena)
 
 
 # ---------------- RANKING ----------------
