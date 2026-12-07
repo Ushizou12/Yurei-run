@@ -4,6 +4,7 @@ extends Node
 # acrescentar a cena aqui, separada por vírgula.
 var cenas_inimigos: Array[PackedScene] = [
 	preload("res://cenas/inimigos/wanyudo/wanyudo.tscn"),
+	preload("res://cenas/inimigos/shinigami/shinigami.tscn"),
 ]
 
 # Altura (Y) em que o inimigo nasce: a mesma do wanyudo que estava no main
