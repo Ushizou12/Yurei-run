@@ -34,3 +34,7 @@ build/
 .neon
 node_modules/
 .env.local
+
+.idea/
+.env
+yurei-run-jogo/.godot/
