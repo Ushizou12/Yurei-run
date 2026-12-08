@@ -4,7 +4,7 @@ Jogo 2D de **endless runner** com tema de folclore japonês, integrado a uma apl
 
 A personagem **Ema** (uma fantasma) corre para a frente enquanto yokais surgem no caminho. O jogo é feito no **Godot**, exportado para a web e servido pelo próprio backend. Ele conversa com a aplicação por uma API REST. O backend guarda jogadores, recordes, partidas e skins, e oferece telas web para consultar o ranking e gerenciar as skins.
 
-**Aplicação online:** `[A PREENCHER: URL do Render]`
+**Aplicação online:** https://yureirun.onrender.com/jogo/index.html
 
 ## Integrantes
 
@@ -233,4 +233,4 @@ O gerador (`gerador_inimigos.gd`) sorteia o inimigo e o intervalo entre eles. No
 
 - Música da partida: "Spooky Scary Skeletons" `[A CONFIRMAR: autoria e licença de uso]`.
 - Fonte: Upheaval (`upheavtt.ttf`) `[A CONFIRMAR: licença]`.
-- Arte (sprites, tiles e fundos): `[A PREENCHER: autoria]`.
+- Arte (sprites, tiles e fundos): Nicolas Paulo Portulan de Araujo.
