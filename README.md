@@ -2,7 +2,9 @@
 
 Jogo 2D de **endless runner** com tema de folclore japonês, integrado a uma aplicação web em **Java Spring Boot** com banco **PostgreSQL**. Trabalho final da disciplina **Desenvolvimento Web II (2026)**.
 
-A personagem **Yurei** (uma fantasma) corre para a frente enquanto yokais surgem no caminho. O jogo é feito no **Godot** e conversa com o backend por uma API REST. O backend guarda jogadores, recordes, partidas e skins, e oferece telas web para consultar o ranking e gerenciar as skins.
+A personagem **Ema** (uma fantasma) corre para a frente enquanto yokais surgem no caminho. O jogo é feito no **Godot**, exportado para a web e servido pelo próprio backend. Ele conversa com a aplicação por uma API REST. O backend guarda jogadores, recordes, partidas e skins, e oferece telas web para consultar o ranking e gerenciar as skins.
+
+**Aplicação online:** `[A PREENCHER: URL do Render]`
 
 ## Integrantes
 
@@ -14,26 +16,43 @@ A personagem **Yurei** (uma fantasma) corre para a frente enquanto yokais surgem
 | Parte | Tecnologia |
 |---|---|
 | Backend | Java 27, Spring Boot 4.1.2, Spring Data JPA, Thymeleaf, Bean Validation |
-| Build | Maven (Maven Wrapper incluído) |
-| Banco de dados | PostgreSQL (`[A CONFIRMAR: versão]`) |
-| Jogo | Godot 4.7 (GDScript, renderizador Compatibility) |
+| Build | Maven (Maven Wrapper incluído) e Docker |
+| Banco de dados | PostgreSQL (Neon em produção) `[A CONFIRMAR: versão]` |
+| Hospedagem | Render (aplicação, via Dockerfile) e Neon (banco) |
+| Jogo | Godot 4.7 (GDScript, renderizador Compatibility), exportado para Web |
 
 ## Arquitetura
 
 ```
-Godot (jogo)  ──HTTP/JSON──►  Spring Boot  ──►  PostgreSQL
-                              API REST + telas Thymeleaf
+Navegador ── carrega /jogo/index.html (Godot Web, arquivos estáticos do Spring)
+    │
+    └──HTTP/JSON──►  Spring Boot  ──►  PostgreSQL (Neon)
+                     API REST + telas Thymeleaf
 ```
 
-Pacotes Java (`n.m.com.br.Yurei_run`): `model`, `repository` (camada de persistência, equivalente ao DAO), `service`, `controller`, `dto`, `handler`.
+O jogo exportado fica em `src/main/resources/static/jogo/` e é servido pela mesma aplicação que expõe a API. Por isso, no navegador, o jogo usa o endereço de onde foi carregado (`window.location.origin`) para chamar a API, sem problemas de CORS. Ao rodar pelo editor do Godot, o endereço é `http://localhost:8080`.
 
-## Pré-requisitos
+Pacotes Java (`n.m.com.br.Yurei_run`): `config`, `model`, `repository` (camada de persistência, equivalente ao DAO), `service`, `controller`, `dto`, `handler`.
+
+## Variáveis de ambiente
+
+| Variável | Descrição | Padrão |
+|---|---|---|
+| `DB_URL` | URL JDBC do banco | `jdbc:postgresql://localhost/yurei_run` |
+| `DB_USER` | Usuário do banco | `postgres` |
+| `DB_PASSWORD` | Senha do banco | (obrigatória) |
+| `PORT` | Porta HTTP (o Render define sozinho) | `8080` |
+| `SHOW_SQL` | Mostra as consultas SQL no log | `false` |
+
+Nunca coloque senhas ou strings de conexão no código ou no repositório. Use sempre variáveis de ambiente.
+
+## Pré-requisitos (execução local)
 
 - JDK 27
-- PostgreSQL em execução em `localhost`
-- Godot 4.7 (para abrir o jogo)
+- PostgreSQL em execução em `localhost` (ou um banco no Neon)
+- Godot 4.7 (apenas para editar o jogo)
 
-## Como executar
+## Como executar localmente
 
 ### 1. Banco de dados
 
@@ -43,41 +62,60 @@ Crie o banco `yurei_run` no PostgreSQL (usuário `postgres`):
 CREATE DATABASE yurei_run;
 ```
 
-As tabelas são criadas automaticamente pelo Hibernate na primeira execução (`spring.jpa.hibernate.ddl-auto=update`). Scripts SQL de entrega: `[A CONFIRMAR]`.
+As tabelas (`tb_jogador`, `tb_partida`, `tb_skin`) são criadas automaticamente pelo Hibernate na primeira execução (`spring.jpa.hibernate.ddl-auto=update`). Scripts SQL de entrega: `[A CONFIRMAR]`.
 
-### 2. Senha do banco
+Para usar um banco no Neon, defina `DB_URL`, `DB_USER` e `DB_PASSWORD` no formato JDBC, por exemplo:
 
-A senha do usuário `postgres` é lida da variável de ambiente `DB_PASSWORD`. Defina-a antes de executar a aplicação.
+```
+DB_URL=jdbc:postgresql://HOST_DO_NEON/neondb?sslmode=require
+```
 
-### 3. Backend
+### 2. Backend
 
-Na raiz do projeto:
+Defina a senha e execute na raiz do projeto.
+
+Linux/macOS:
 
 ```bash
+export DB_PASSWORD=sua_senha
 ./mvnw spring-boot:run
 ```
 
-No Windows: `mvnw.cmd spring-boot:run`. Também é possível executar `YureiRunApplication` pelo IntelliJ IDEA. A aplicação sobe em `http://localhost:8080`.
+Windows (PowerShell):
 
-`[A CONFIRMAR]` Comando verificado por execução.
+```powershell
+$env:DB_PASSWORD="sua_senha"
+.\mvnw.cmd spring-boot:run
+```
 
-### 4. Jogo
+Também é possível executar `YureiRunApplication` pelo IntelliJ IDEA. A aplicação sobe em `http://localhost:8080`.
 
-1. Abra o Godot 4.7 e importe a pasta `yūrei-run-jogo` (arquivo `project.godot`).
+### 3. Jogo
+
+**Pelo navegador (versão exportada):** com o backend rodando, abra `http://localhost:8080/jogo/index.html`.
+
+**Pelo editor do Godot:**
+
+1. Abra o Godot 4.7 e importe a pasta `yurei-run-jogo` (arquivo `project.godot`).
 2. Com o backend em execução, aperte **F5**. O jogo abre na tela inicial.
-3. Digite um nickname e clique em **Entrar**. Após o login, o jogo carrega a cena principal (`main`).
-4. Na cena principal, a personagem corre sozinha para a frente. Segure **Espaço** para voar (consome stamina; a stamina recarrega quando a personagem está no chão).
-5. **Temporário:** como ainda não há inimigos, aperte **Esc** para encerrar a partida. A distância percorrida é enviada ao backend, que registra a partida, converte a distância em moedas e atualiza o recorde. O resultado aparece no painel de saída do Godot.
 
-O endereço do servidor está fixo como `http://localhost:8080` nos scripts do jogo, então o backend precisa estar rodando na mesma máquina.
+Sempre inicie o jogo pela tela inicial. Se a cena `main` for executada direto (F6), o jogador não passou pela identificação, o `jogador_id` fica `0` e o backend responde 404 ao registrar a partida.
 
-Sempre inicie o jogo pela tela inicial (F5). Se a cena `main` for executada direto (F6), o jogador não passou pelo login, o `jogador_id` fica `0` e o backend responde 404 ao registrar a partida.
+## Como jogar
+
+1. Digite um nickname e clique em **Entrar**. Não há senha nem conta: o backend encontra o jogador com esse nome ou cria um novo.
+2. A personagem corre sozinha para a frente. Segure **Espaço** para voar. Voar consome stamina, e a stamina recarrega quando a personagem está no chão.
+3. Yokais surgem à frente. Encostar neles encerra a partida.
+4. Ao fim da partida, a distância percorrida é enviada ao backend, que registra a partida, converte a distância em moedas (1 moeda a cada 10 m, configurável em `app.moedas.razao`) e atualiza o recorde. Em seguida, o jogo volta para a tela inicial.
+5. O botão **Ranking** da tela inicial mostra o Top 10.
+6. **Temporário:** a tecla **Esc** também encerra a partida, para facilitar testes.
 
 ## Telas web e API
 
 | Tela | Endereço |
 |---|---|
 | Menu | `/` |
+| Jogo | `/jogo/index.html` |
 | Ranking (Top 10) | `/ranking` |
 | Skins (listar, incluir, editar, excluir) | `/skins` |
 
@@ -86,6 +124,8 @@ Sempre inicie o jogo pela tela inicial (F5). Se a cena `main` for executada dire
 | POST | `/api/jogadores` | Cria ou identifica o jogador pelo nickname |
 | POST | `/api/partidas` | Registra a distância de uma partida, atualiza moedas e recorde |
 | GET | `/api/rankings` | Retorna o Top 10 |
+
+As rotas `/api/**` aceitam requisições de outras origens (`CorsConfig`), com os métodos GET, POST e OPTIONS.
 
 ### Registro de partida (`POST /api/partidas`)
 
@@ -109,41 +149,88 @@ Resposta `201 Created`:
 
 Responde `404` se o jogador não existir e `400` se a distância for nula ou negativa.
 
+## Deploy (Render + Neon)
+
+### Neon (banco)
+
+1. Crie um projeto no Neon e copie host, usuário e senha.
+2. Monte a URL no formato JDBC: `jdbc:postgresql://HOST/NOME_DO_BANCO?sslmode=require` (sem `channel_binding`, e com usuário e senha separados).
+3. As tabelas são criadas sozinhas na primeira execução da aplicação.
+
+### Render (aplicação)
+
+1. Em **New → Web Service**, conecte o repositório do GitHub.
+2. **Runtime:** Docker (o Render usa o `Dockerfile` da raiz).
+3. Em **Environment Variables**, defina `DB_URL`, `DB_USER` e `DB_PASSWORD`. Não é preciso definir `PORT`.
+4. Em **Advanced → Health Check Path**, use `/`.
+5. A cada `git push`, o Render reconstrói e publica a aplicação.
+
+O `Dockerfile` tem duas etapas: compila o `.jar` com o JDK e executa com o JRE, limitando a memória da JVM para caber no plano gratuito.
+
+### Atualizando o jogo na versão online
+
+O jogo online é o que está exportado em `src/main/resources/static/jogo/`. Depois de alterar o projeto Godot:
+
+1. No Godot, use **Projeto → Exportar → Exportar projeto** com o preset `yurei run` (Web). O destino já está configurado para `../src/main/resources/static/jogo/index.html`.
+2. Faça commit e push dos arquivos da pasta `static/jogo` (principalmente `index.pck`).
+3. Aguarde o deploy no Render e recarregue a página com **Ctrl+Shift+R** para ignorar o cache do navegador.
+
+Rodar com F5 no editor não atualiza a versão exportada.
+
 ## Status das funcionalidades
 
 | Funcionalidade | Status |
 |---|---|
 | Cadastro completo de Skin (incluir, editar, excluir, listar) | Implementado e testado |
-| Ranking Top 10 (tela e API) | Implementado `[A CONFIRMAR: teste]` |
+| Ranking Top 10 (tela web e API) | Implementado |
+| Ranking Top 10 dentro do jogo (painel na tela inicial) | Implementado |
 | Identificação do jogador pelo nickname (Godot → API → banco) | Implementado e testado |
-| Transição da tela inicial para a cena principal após o login | Implementado e testado |
-| Registro de partida pela API (`/api/partidas`) e integração com o jogo | Implementado e testado (partida de 39 m registrada no banco, com 3 moedas ganhas) |
-| Cena principal do jogo (personagem animada, chão com tiles, câmera) | Implementado |
+| Transição da tela inicial para a cena principal | Implementado e testado |
+| Registro de partida pela API (`/api/partidas`) e integração com o jogo | Implementado e testado |
+| Conversão de distância em moedas | Implementado e testado |
+| Cena principal (personagem animada, chão com tiles, parallax, câmera) | Implementado |
 | Corrida automática com contador de distância (HUD) | Implementado |
 | Voo com stamina (HUD com a chama de stamina) | Implementado |
-| Conversão de distância em moedas | Implementado e testado (1 moeda a cada 10 de distância, configurável em `app.moedas.razao`) |
-| Fim de partida | Parcial: o envio do resultado funciona, mas é disparado pela tecla Esc (temporária) |
-| Jogo jogável completo (obstáculos, inimigos, game over) | **Não implementado** |
+| Geração contínua de inimigos, com dificuldade crescente | Implementado |
+| Inimigos: Wanyudo e Shinigami | Implementado |
+| Game over por colisão com inimigo, enviando a partida ao backend | Implementado |
+| Música durante a partida | Implementado |
+| Exportação web do Godot e hospedagem (Render + Neon) | Implementado |
+| Tela de game over com moedas ganhas | **Não implementado** (o resultado só aparece no painel de saída do Godot) |
+| Moedas na interface do jogo | **Não implementado** |
+| Demais yokais (Gozu, Mezu, Kasha) | **Não implementado** |
+| Final do jogo por distância | **Não implementado** |
 | Loja de skins (compra e equipar) | **Não implementado** |
+
+## Inimigos
+
+- **Wanyudo:** roda que vem quicando na direção do jogador.
+- **Shinigami:** carrega uma foice e ataca uma vez quando o jogador entra na zona de detecção.
+
+O gerador (`gerador_inimigos.gd`) sorteia o inimigo e o intervalo entre eles. No início, os inimigos surgem a cada 3 a 5 segundos. Ao longo de 90 segundos, o intervalo diminui para 1,5 a 2,5 segundos. Para adicionar um novo inimigo, basta incluir a cena na lista `cenas_inimigos` do gerador.
 
 ## Planejado (ainda não implementado)
 
-Ideias de design do jogo, em ordem de prioridade:
-
-- **Spawn contínuo de inimigos** conforme o jogador avança.
-- **Game over por colisão:** o envio da partida para `/api/partidas` já está pronto (usa o `jogador_id` guardado no autoload `Global`). Falta o jogo emitir o sinal `morreu` ao colidir com um inimigo, no lugar da tecla Esc, e mostrar uma tela de game over com as moedas ganhas.
-- **Moedas na interface:** exibir o saldo de moedas do jogador (já guardado em `Global.moedas`) no jogo.
-- **Final do jogo:** a fase termina quando o jogador atinge uma distância específica (`[A DEFINIR]`).
-- **Yokais inimigos** (meta de 5, se houver tempo):
-  - **Shikigami:** carrega uma foice e ataca quando o jogador se aproxima.
+- **Tela de game over** com as moedas ganhas, no lugar do retorno direto à tela inicial.
+- **Moedas na interface:** exibir o saldo de moedas do jogador (já guardado em `Global.moedas`).
+- **Mais yokais** (meta de 5, se houver tempo):
   - **Gozu** e **Mezu:** comportamento ainda não definido.
-  - **Wanyudo:** roda que vem quicando na direção do jogador; evita-se deslizando.
   - **Kasha:** inimigo aéreo, que impede o jogador de ficar sempre voando.
-- **Jogo no navegador:** exportação web do Godot e hospedagem online, para qualquer pessoa jogar sem executar o projeto localmente (`[A CONFIRMAR]`).
+- **Final do jogo:** a fase termina quando o jogador atinge uma distância específica (`[A DEFINIR]`).
+- **Loja de skins:** compra com moedas e equipar a skin no jogo.
 
 ## Limitações conhecidas
 
-- O endereço da API está fixo em `localhost:8080` no jogo.
-- A cena principal ainda não tem obstáculos nem game over por colisão; a partida só termina pela tecla Esc (temporária), que envia a distância ao backend.
-- O resultado da partida (moedas ganhas e totais) só é mostrado no painel de saída do Godot, ainda não na interface do jogo.
-- Algumas pastas do projeto Godot têm maiúsculas (`Main`, `Player`, `HUD`), mas as referências nos arquivos usam minúsculas. Isso funciona no Windows, mas pode falhar no Linux e na exportação web.
+- **Plano gratuito do Render:** o serviço adormece após cerca de 15 minutos sem acesso, e a primeira visita pode levar cerca de 50 segundos. O Neon também suspende o banco quando ocioso, então a primeira requisição pode demorar alguns segundos.
+- **Cache do navegador:** depois de reexportar o jogo, o navegador pode continuar usando o `index.pck` antigo. Recarregue com Ctrl+Shift+R.
+- **Sem autenticação de jogadores:** qualquer pessoa pode usar o nickname de outra.
+- **A tela `/skins` é pública:** qualquer pessoa com o link pode incluir, editar e excluir skins.
+- O resultado da partida (moedas ganhas e totais) só é mostrado no painel de saída do Godot, não na interface do jogo.
+- A tecla Esc ainda encerra a partida (recurso de teste).
+- Algumas pastas do projeto Godot têm maiúsculas (`Main`, `Fonts`, `Img`), mas as referências nos arquivos usam minúsculas. Isso funciona no Windows e pode falhar em sistemas que diferenciam maiúsculas de minúsculas. Vale padronizar tudo em minúsculas.
+
+## Créditos
+
+- Música da partida: "Spooky Scary Skeletons" `[A CONFIRMAR: autoria e licença de uso]`.
+- Fonte: Upheaval (`upheavtt.ttf`) `[A CONFIRMAR: licença]`.
+- Arte (sprites, tiles e fundos): `[A PREENCHER: autoria]`.
